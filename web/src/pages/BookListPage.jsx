@@ -18,6 +18,18 @@ const KIND_LABEL = () => ({
   shelf: t("nav.catalog"),
 });
 
+// Series found among the author's books, with how many of those books each has.
+const seriesOf = (books) => {
+  const byId = new Map();
+  for (const { SeriesID, SeriesTitle } of books) {
+    if (!SeriesID || !SeriesTitle) continue;
+    const entry = byId.get(SeriesID) ?? { id: SeriesID, title: SeriesTitle, count: 0 };
+    entry.count += 1;
+    byId.set(SeriesID, entry);
+  }
+  return [...byId.values()].sort((a, b) => a.title.localeCompare(b.title));
+};
+
 const BookListPage = ({ kind }) => {
   const params = useParams();
   const id =
@@ -75,6 +87,8 @@ const BookListPage = ({ kind }) => {
         })
       : books;
 
+  const authorSeries = kind === "author" ? seriesOf(books) : [];
+
   const loadMore = () => {
     if (kind !== "shelf" || loadingMore || !hasMore) return;
     setLoadingMore(true);
@@ -129,6 +143,27 @@ const BookListPage = ({ kind }) => {
 
       {!loading && books.length > 0 && (
         <>
+          {authorSeries.length > 0 && (
+            <section aria-labelledby="author-series">
+              <h2 id="author-series" className="booklist-page__section">
+                {t("scope.series")}
+              </h2>
+              <ul className="booklist-page__series">
+                {authorSeries.map((s) => (
+                  <li key={s.id}>
+                    <Link
+                      to={`/series/${s.id}`}
+                      state={{ title: s.title }}
+                      className="booklist-page__series-link"
+                    >
+                      <span>{s.title}</span>
+                      <span className="booklist-page__series-count">{t("books.count", { n: s.count })}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           <div className="booklist-page__grid">
             {sortedBooks.map((book) => (
               <BookCard key={book.BookID} book={book} />
