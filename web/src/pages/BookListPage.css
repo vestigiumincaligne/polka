@@ -39,6 +39,49 @@
   font-size: 14px;
 }
 
+.booklist-page__section {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.booklist-page__series {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.booklist-page__series li {
+  max-width: 100%;
+}
+
+.booklist-page__series-link {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--fg);
+  font-size: 14px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.booklist-page__series-link:hover {
+  border-color: var(--accent-strong);
+}
+
+.booklist-page__series-count {
+  color: var(--fg-muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
 .booklist-page__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
